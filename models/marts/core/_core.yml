@@ -1,0 +1,320 @@
+version: 2
+
+models:
+  - name: dim_package
+    description: One row per ecosystem and package name observed in the package-version catalog.
+    config:
+      meta:
+        label: Packages
+        primary_key: [ecosystem, package_match_key]
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_match_key
+        config: {meta: {dimension: {type: string, label: Normalized package key}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: observed_version_count
+        config:
+          meta:
+            dimension: {type: number, label: Observed versions}
+            metrics:
+              total_observed_versions: {type: sum, label: Total observed versions}
+      - name: is_in_root_package_sample
+        config: {meta: {dimension: {type: boolean, label: In root package sample}}}
+
+  - name: dim_package_version
+    description: One row per ecosystem-specific package version identifier.
+    config:
+      meta:
+        label: Package versions
+        primary_key: version_id
+    columns:
+      - name: version_id
+        config: {meta: {dimension: {type: string, label: Version identifier}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: package_match_key
+        config: {meta: {dimension: {type: string, label: Normalized package key}}}
+      - name: version
+        config: {meta: {dimension: {type: string, label: Version}}}
+      - name: is_root_package
+        config: {meta: {dimension: {type: boolean, label: Is root package}}}
+
+  - name: dim_ecosystem
+    description: One row per package ecosystem present in the input data.
+    config:
+      meta:
+        label: Ecosystems
+        primary_key: ecosystem
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+
+  - name: dim_advisory
+    description: One row per OSV identifier with shared advisory attributes.
+    config:
+      meta:
+        label: Advisories
+        primary_key: osv_id
+    columns:
+      - name: osv_id
+        config: {meta: {dimension: {type: string, label: OSV identifier}}}
+      - name: summary
+        config: {meta: {dimension: {type: string, label: Advisory summary}}}
+      - name: aliases
+        config: {meta: {dimension: {type: string, label: Advisory aliases}}}
+      - name: severity_label
+        config: {meta: {dimension: {type: string, label: Severity}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp, label: Published at}}}
+      - name: last_modified_at
+        config: {meta: {dimension: {type: timestamp, label: Last modified at}}}
+      - name: withdrawn_at
+        config: {meta: {dimension: {type: timestamp, label: Withdrawn at}}}
+      - name: affected_package_count
+        config:
+          meta:
+            dimension: {type: number, label: Affected package count}
+            metrics:
+              total_affected_package_mappings: {type: sum, label: Total affected package mappings}
+
+  - name: dim_license
+    description: One row per distinct license string parsed from sampled root packages.
+    config:
+      meta:
+        label: Licenses
+        primary_key: license_name
+    columns:
+      - name: license_name
+        config: {meta: {dimension: {type: string, label: License}}}
+
+  - name: dim_dependency_relation
+    description: One row per root-relative dependency relation label.
+    config:
+      meta:
+        label: Dependency relations
+        primary_key: relation
+    columns:
+      - name: relation
+        config: {meta: {dimension: {type: string, label: Dependency relation}}}
+
+  - name: fct_package_risk_snapshot
+    description: >-
+      One row per sampled root package version. Source risk scores are dataset heuristics,
+      not probabilities of compromise. Dependency and advisory measures are derived separately.
+    config:
+      meta:
+        label: Package risk snapshots
+        primary_key: root_version_id
+        metrics:
+          sampled_root_packages: {type: count, sql: "COUNT(*)", label: Sampled root packages}
+          deprecated_root_packages:
+            type: number
+            label: Deprecated root packages
+            sql: "COUNT(CASE WHEN ${TABLE}.is_deprecated THEN 1 END)"
+          packages_with_dependency_graph:
+            type: number
+            label: Packages with dependency graphs
+            sql: "COUNT(CASE WHEN ${TABLE}.dependency_graph_available THEN 1 END)"
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string, label: Root package version ID}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: default_version
+        config: {meta: {dimension: {type: string, label: Default version}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp, label: Published at}}}
+      - name: is_deprecated
+        config: {meta: {dimension: {type: boolean, label: Is deprecated}}}
+      - name: dependency_graph_available
+        config: {meta: {dimension: {type: boolean, label: Dependency graph available}}}
+      - name: source_repository
+        config: {meta: {dimension: {type: string, label: Source repository}}}
+      - name: source_risk_score
+        config:
+          meta:
+            dimension: {type: number, label: Source risk score}
+            metrics:
+              average_source_risk_score: {type: average, label: Average source risk score, round: 2}
+              maximum_source_risk_score: {type: max, label: Maximum source risk score, round: 2}
+      - name: source_advisory_count
+        config:
+          meta:
+            dimension: {type: number, label: Source advisory count}
+            metrics:
+              total_source_advisories: {type: sum, label: Total source advisories}
+      - name: source_high_or_critical_advisory_count
+        config:
+          meta:
+            dimension: {type: number, label: Source high or critical advisory count}
+            metrics:
+              total_source_high_or_critical_advisories: {type: sum, label: Total source high or critical advisories}
+      - name: vulnerable_dependency_version_count
+        config:
+          meta:
+            dimension: {type: number, label: Vulnerable dependency versions}
+            metrics:
+              total_vulnerable_dependency_versions: {type: sum, label: Vulnerable dependency versions across sampled roots}
+      - name: high_or_critical_dependency_version_count
+        config:
+          meta:
+            dimension: {type: number, label: High or critical dependency versions}
+            metrics:
+              total_high_or_critical_dependency_versions: {type: sum, label: High or critical dependency versions across sampled roots}
+      - name: source_direct_dependency_count
+        config:
+          meta:
+            dimension: {type: number, label: Direct dependencies}
+            metrics:
+              average_direct_dependencies: {type: average, label: Average direct dependencies}
+      - name: source_transitive_dependency_count
+        config:
+          meta:
+            dimension: {type: number, label: Transitive dependencies}
+            metrics:
+              average_transitive_dependencies: {type: average, label: Average transitive dependencies}
+
+  - name: fct_dependency_node
+    description: One row per node index within a sampled root package dependency graph.
+    config:
+      meta:
+        label: Dependency graph nodes
+        metrics:
+          dependency_nodes: {type: count, sql: "COUNT(*)", label: Dependency nodes}
+          bundled_dependency_nodes:
+            type: number
+            label: Bundled dependency nodes
+            sql: "COUNT(CASE WHEN ${TABLE}.bundled THEN 1 END)"
+          distinct_dependency_versions:
+            type: number
+            label: Distinct dependency versions
+            sql: "COUNT(DISTINCT ${TABLE}.version_id)"
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string, label: Root package version ID}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: version
+        config: {meta: {dimension: {type: string, label: Dependency version}}}
+      - name: relation
+        config: {meta: {dimension: {type: string, label: Root-relative relation}}}
+      - name: bundled
+        config: {meta: {dimension: {type: boolean, label: Bundled}}}
+      - name: node_error_count
+        config:
+          meta:
+            dimension: {type: number, label: Node error count}
+            metrics:
+              total_node_errors: {type: sum, label: Total node errors}
+
+  - name: fct_dependency_edge
+    description: One row per directed dependency edge in a sampled root package graph.
+    config:
+      meta:
+        label: Dependency graph edges
+        metrics:
+          dependency_edges: {type: count, sql: "COUNT(*)", label: Dependency edges}
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string, label: Root package version ID}}}
+      - name: from_ecosystem
+        config: {meta: {dimension: {type: string, label: Source ecosystem}}}
+      - name: from_package_name
+        config: {meta: {dimension: {type: string, label: Source package}}}
+      - name: from_version
+        config: {meta: {dimension: {type: string, label: Source version}}}
+      - name: from_relation
+        config: {meta: {dimension: {type: string, label: Source relation}}}
+      - name: to_ecosystem
+        config: {meta: {dimension: {type: string, label: Target ecosystem}}}
+      - name: to_package_name
+        config: {meta: {dimension: {type: string, label: Target package}}}
+      - name: to_version
+        config: {meta: {dimension: {type: string, label: Target version}}}
+      - name: to_relation
+        config: {meta: {dimension: {type: string, label: Target relation}}}
+      - name: requirement
+        config: {meta: {dimension: {type: string, label: Version requirement}}}
+
+  - name: fct_package_advisory
+    description: One row per OSV advisory, ecosystem, and package mapping.
+    config:
+      meta:
+        label: Package advisory mappings
+        metrics:
+          package_advisory_records: {type: count, sql: "COUNT(*)", label: Package advisory records}
+          distinct_advisories:
+            type: number
+            label: Distinct advisories
+            sql: "COUNT(DISTINCT ${TABLE}.osv_id)"
+          active_advisory_records:
+            type: number
+            label: Active package advisory records
+            sql: "COUNT(CASE WHEN ${TABLE}.is_active THEN 1 END)"
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: osv_id
+        config: {meta: {dimension: {type: string, label: OSV identifier}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp, label: Published at}}}
+      - name: severity_label
+        config: {meta: {dimension: {type: string, label: Severity}}}
+      - name: is_active
+        config: {meta: {dimension: {type: boolean, label: Is active}}}
+      - name: has_known_fix
+        config: {meta: {dimension: {type: boolean, label: Has known fix}}}
+      - name: affected_versions_count
+        config:
+          meta:
+            dimension: {type: number, label: Affected versions}
+            metrics:
+              affected_version_records: {type: sum, label: Affected version records}
+
+  - name: fct_package_license
+    description: One row per sampled root package version and parsed license assignment.
+    config:
+      meta:
+        label: Package license assignments
+        metrics:
+          license_assignments: {type: count, sql: "COUNT(*)", label: License assignments}
+          packages_with_licenses:
+            type: number
+            label: Packages with licenses
+            sql: "COUNT(DISTINCT ${TABLE}.root_version_id)"
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: package_version
+        config: {meta: {dimension: {type: string, label: Package version}}}
+      - name: license_name
+        config: {meta: {dimension: {type: string, label: License}}}
+
+  - name: fct_collection_failure
+    description: One row per recorded collection or enrichment failure.
+    config:
+      meta:
+        label: Collection failures
+        metrics:
+          collection_failures: {type: count, sql: "COUNT(*)", label: Collection failures}
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: stage
+        config: {meta: {dimension: {type: string, label: Collection stage}}}
+      - name: error
+        config: {meta: {dimension: {type: string, label: Error detail}}}

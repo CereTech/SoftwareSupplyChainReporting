@@ -1,0 +1,17 @@
+software_supply_chain:
+  target: postgres
+  outputs:
+    postgres:
+      type: postgres
+      host: "{{ env_var('DBT_POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('DBT_POSTGRES_PORT', '5432') | int }}"
+      user: "{{ env_var('DBT_POSTGRES_USER', 'postgres') }}"
+      password: "{{ env_var('DBT_POSTGRES_PASSWORD', 'postgres') }}"
+      dbname: "{{ env_var('DBT_POSTGRES_DATABASE', 'software_supply_chain') }}"
+      schema: main
+      sslmode: disable
+      threads: 4
+    duckdb:
+      type: duckdb
+      path: ./software_supply_chain.duckdb
+      threads: 4

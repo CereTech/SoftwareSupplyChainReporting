@@ -1,0 +1,425 @@
+version: 2
+
+models:
+  - name: int_dependency_edges_enriched
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: from_node_index
+        config: {meta: {dimension: {type: number}}}
+      - name: to_node_index
+        config: {meta: {dimension: {type: number}}}
+      - name: requirement
+        config: {meta: {dimension: {type: string}}}
+      - name: from_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: from_ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: from_package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: from_version
+        config: {meta: {dimension: {type: string}}}
+      - name: from_relation
+        config: {meta: {dimension: {type: string}}}
+      - name: to_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: to_ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: to_package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: to_version
+        config: {meta: {dimension: {type: string}}}
+      - name: to_relation
+        config: {meta: {dimension: {type: string}}}
+  - name: int_ecosystem_reconciliation
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: source_seed_package_count
+        config: {meta: {dimension: {type: number}}}
+      - name: calculated_seed_package_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_mean_risk_score
+        config: {meta: {dimension: {type: number}}}
+      - name: calculated_mean_risk_score
+        config: {meta: {dimension: {type: number}}}
+      - name: source_vulnerability_package_rows
+        config: {meta: {dimension: {type: number}}}
+      - name: calculated_vulnerability_package_rows
+        config: {meta: {dimension: {type: number}}}
+      - name: source_dependency_nodes
+        config: {meta: {dimension: {type: number}}}
+      - name: calculated_dependency_nodes
+        config: {meta: {dimension: {type: number}}}
+  - name: int_license_assignments
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: package_version
+        config: {meta: {dimension: {type: string}}}
+      - name: license_name
+        config: {meta: {dimension: {type: string}}}
+  - name: int_package_advisories_enriched
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: osv_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: package_match_key
+        config: {meta: {dimension: {type: string}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: modified_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: withdrawn_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: summary
+        config: {meta: {dimension: {type: string}}}
+      - name: aliases
+        config: {meta: {dimension: {type: string}}}
+      - name: severity_label
+        config: {meta: {dimension: {type: string}}}
+      - name: affected_versions_count
+        config: {meta: {dimension: {type: number}}}
+      - name: fixed_versions
+        config: {meta: {dimension: {type: string}}}
+      - name: is_active
+        config: {meta: {dimension: {type: boolean}}}
+      - name: has_known_fix
+        config: {meta: {dimension: {type: boolean}}}
+      - name: is_high_or_critical
+        config: {meta: {dimension: {type: boolean}}}
+  - name: int_package_advisory_rollup
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_match_key
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: package_advisory_row_count
+        config: {meta: {dimension: {type: number}}}
+      - name: distinct_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_high_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_critical_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_unfixed_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_unfixed_high_or_critical_count
+        config: {meta: {dimension: {type: number}}}
+  - name: int_package_graph_rollup
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: observed_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: self_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: direct_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: indirect_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: bundled_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: node_error_count
+        config: {meta: {dimension: {type: number}}}
+      - name: observed_edge_count
+        config: {meta: {dimension: {type: number}}}
+  - name: int_package_risk_profile
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: package_match_key
+        config: {meta: {dimension: {type: string}}}
+      - name: default_version
+        config: {meta: {dimension: {type: string}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: version_count
+        config: {meta: {dimension: {type: number}}}
+      - name: is_deprecated
+        config: {meta: {dimension: {type: boolean}}}
+      - name: licenses
+        config: {meta: {dimension: {type: string}}}
+      - name: source_repository
+        config: {meta: {dimension: {type: string}}}
+      - name: source_risk_score
+        config: {meta: {dimension: {type: number}}}
+      - name: sample_rank_in_ecosystem
+        config: {meta: {dimension: {type: number}}}
+      - name: dependency_graph_available
+        config: {meta: {dimension: {type: boolean}}}
+      - name: source_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_high_or_critical_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_unfixed_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: direct_version_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_dependency_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_dependency_edge_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_direct_dependency_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_transitive_dependency_count
+        config: {meta: {dimension: {type: number}}}
+      - name: source_graph_error_count
+        config: {meta: {dimension: {type: number}}}
+      - name: observed_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: direct_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: indirect_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: bundled_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: node_error_count
+        config: {meta: {dimension: {type: number}}}
+      - name: observed_edge_count
+        config: {meta: {dimension: {type: number}}}
+      - name: mapped_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_high_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_critical_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_unfixed_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: active_unfixed_high_or_critical_count
+        config: {meta: {dimension: {type: number}}}
+      - name: vulnerable_dependency_version_count
+        config: {meta: {dimension: {type: number}}}
+      - name: high_or_critical_dependency_version_count
+        config: {meta: {dimension: {type: number}}}
+      - name: dependency_advisory_association_count
+        config: {meta: {dimension: {type: number}}}
+      - name: unfixed_high_or_critical_dependency_advisory_count
+        config: {meta: {dimension: {type: number}}}
+  - name: int_package_version_catalog
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: package_match_key
+        config: {meta: {dimension: {type: string}}}
+      - name: version
+        config: {meta: {dimension: {type: string}}}
+      - name: is_root_package
+        config: {meta: {dimension: {type: boolean}}}
+  - name: int_root_dependency_exposure
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: vulnerable_dependency_version_count
+        config: {meta: {dimension: {type: number}}}
+      - name: high_or_critical_dependency_version_count
+        config: {meta: {dimension: {type: number}}}
+      - name: dependency_advisory_association_count
+        config: {meta: {dimension: {type: number}}}
+      - name: unfixed_high_or_critical_dependency_advisory_count
+        config: {meta: {dimension: {type: number}}}
+  - name: stg_collection_failures
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: stage
+        config: {meta: {dimension: {type: string}}}
+      - name: error
+        config: {meta: {dimension: {type: string}}}
+  - name: stg_data_dictionary
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: table_name
+        config: {meta: {dimension: {type: string}}}
+      - name: column_name
+        config: {meta: {dimension: {type: string}}}
+      - name: data_type
+        config: {meta: {dimension: {type: string}}}
+      - name: description
+        config: {meta: {dimension: {type: string}}}
+      - name: origin
+        config: {meta: {dimension: {type: string}}}
+  - name: stg_dependency_edges
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: from_node_index
+        config: {meta: {dimension: {type: number}}}
+      - name: to_node_index
+        config: {meta: {dimension: {type: number}}}
+      - name: requirement
+        config: {meta: {dimension: {type: string}}}
+      - name: from_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: to_version_id
+        config: {meta: {dimension: {type: string}}}
+  - name: stg_dependency_nodes
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: node_index
+        config: {meta: {dimension: {type: number}}}
+      - name: version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: version
+        config: {meta: {dimension: {type: string}}}
+      - name: relation
+        config: {meta: {dimension: {type: string}}}
+      - name: bundled
+        config: {meta: {dimension: {type: boolean}}}
+      - name: node_error_count
+        config: {meta: {dimension: {type: number}}}
+  - name: stg_ecosystem_summary
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: seed_package_count
+        config: {meta: {dimension: {type: number}}}
+      - name: mean_risk_score
+        config: {meta: {dimension: {type: number}}}
+      - name: vulnerability_package_rows
+        config: {meta: {dimension: {type: number}}}
+      - name: dependency_nodes
+        config: {meta: {dimension: {type: number}}}
+  - name: stg_package_risk_snapshot
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: default_version
+        config: {meta: {dimension: {type: string}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: version_count
+        config: {meta: {dimension: {type: number}}}
+      - name: is_deprecated
+        config: {meta: {dimension: {type: boolean}}}
+      - name: licenses
+        config: {meta: {dimension: {type: string}}}
+      - name: source_repository
+        config: {meta: {dimension: {type: string}}}
+      - name: osv_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: osv_high_or_critical_count
+        config: {meta: {dimension: {type: number}}}
+      - name: unfixed_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: direct_version_advisory_count
+        config: {meta: {dimension: {type: number}}}
+      - name: dependency_graph_available
+        config: {meta: {dimension: {type: boolean}}}
+      - name: dependency_node_count
+        config: {meta: {dimension: {type: number}}}
+      - name: dependency_edge_count
+        config: {meta: {dimension: {type: number}}}
+      - name: direct_dependency_count
+        config: {meta: {dimension: {type: number}}}
+      - name: transitive_dependency_count
+        config: {meta: {dimension: {type: number}}}
+      - name: graph_error_count
+        config: {meta: {dimension: {type: number}}}
+      - name: risk_score
+        config: {meta: {dimension: {type: number}}}
+      - name: sample_rank_in_ecosystem
+        config: {meta: {dimension: {type: number}}}
+  - name: stg_vulnerability_package_map
+    config:
+      meta:
+        hidden: true
+    columns:
+      - name: osv_id
+        config: {meta: {dimension: {type: string}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string}}}
+      - name: published_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: modified_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: withdrawn_at
+        config: {meta: {dimension: {type: timestamp}}}
+      - name: summary
+        config: {meta: {dimension: {type: string}}}
+      - name: aliases
+        config: {meta: {dimension: {type: string}}}
+      - name: severity_label
+        config: {meta: {dimension: {type: string}}}
+      - name: affected_versions_count
+        config: {meta: {dimension: {type: number}}}
+      - name: fixed_versions
+        config: {meta: {dimension: {type: string}}}

@@ -1,0 +1,11 @@
+.venv/
+.dbt/
+.user.yml
+.env
+!.env.example
+dbt_packages/
+logs/
+target/
+*.duckdb
+*.duckdb.wal
+*.zip

@@ -1,0 +1,11 @@
+.env
+.venv/
+.dbt/
+.git/
+.gitignore
+dbt_packages/
+logs/
+target/
+*.duckdb
+*.duckdb.wal
+*.zip

@@ -1,0 +1,163 @@
+{
+  "dataset_id": "darkmatternet/open-source-supply-chain-risk-graph",
+  "generated_at_utc": "2026-08-17T05:44:17.049868+00:00",
+  "notes": [
+    "Risk-focused reproducible sample, not a census of every package.",
+    "Resolved graphs only for npm, Cargo, Maven, and PyPI.",
+    "Failures remain explicit in collection_failures.csv.",
+    "Risk scores are prioritization heuristics.",
+    "deps.dev generated data is attributed under CC BY 4.0; OSV records retain source-specific licensing."
+  ],
+  "outputs": {
+    "CHANGELOG.md": {
+      "bytes": 71,
+      "sha256": "061c4d4f12de2d97738bc17b01ccaf69728286c00fd46e0f729ec971b4990c73"
+    },
+    "README_DATASET.md": {
+      "bytes": 535,
+      "sha256": "ae597c74e8173faad1fe6a02f96d09f7c3964de30bdb9c5e860bb92f79bf2986"
+    },
+    "collection_failures.csv": {
+      "bytes": 634,
+      "sha256": "1de7987ac6127035e0ae2d0a91efb0ee069b469a3eea4bc7fe8ac28478e2c92d"
+    },
+    "data_dictionary.csv": {
+      "bytes": 6930,
+      "sha256": "b3b33490c1f4cca3e2215c1475015210bb89849245b9b0e44336a30f4876ca2c"
+    },
+    "dataset-cover-image.png": {
+      "bytes": 13121,
+      "sha256": "f98083c83f7f6c7e5a06391cbf7be504c14d1309f61ebf7c29a4a31401e373fa"
+    },
+    "dataset-metadata.json": {
+      "bytes": 12370,
+      "sha256": "9c582463e3289f53c53fd1e23a14632ca86838e265769e6fe5aa4b446ed72bc1"
+    },
+    "dependency_edges.csv": {
+      "bytes": 3876410,
+      "sha256": "4b75585645e491a598ad5bf3b6544b73e34478b35090db26fd16229ebcd83cb6"
+    },
+    "dependency_edges.parquet": {
+      "bytes": 405774,
+      "sha256": "3b4e0a9ac82c3778b8bd00a2299d02fd0f328f9ed1bde0d0b184e8246bd5903d"
+    },
+    "dependency_nodes.csv": {
+      "bytes": 2043023,
+      "sha256": "da0376c7083052a6406039af2c29edcc4c8189fbb07f11653fb1f38920f166f6"
+    },
+    "dependency_nodes.parquet": {
+      "bytes": 268150,
+      "sha256": "21a0bc2260b86a17f3e2d7b1819204ba57c3a381a02501b69b28b8a6b7635514"
+    },
+    "ecosystem_summary.csv": {
+      "bytes": 272,
+      "sha256": "ebb2d4f7f6ed85336c64b14616977171ff281fae12dfd8aff41eca22323b93cb"
+    },
+    "package_risk_snapshot.csv": {
+      "bytes": 49269,
+      "sha256": "7435f9c0a871f05f2bd01ba37f0a2d8ee4e43c68280d2fd28f06d3a7d21d7dc3"
+    },
+    "package_risk_snapshot.parquet": {
+      "bytes": 25699,
+      "sha256": "1b6a5effe97f54ca9e07172ffab0fae391427545f1c7a546679294005a93540c"
+    },
+    "quality_report.json": {
+      "bytes": 1775,
+      "sha256": "33d5e840ca2df20c3d66655dfb920ca4e5c23b0b71a84bc8d6972698a4f9052f"
+    },
+    "vulnerability_package_map.csv": {
+      "bytes": 45946326,
+      "sha256": "2e99f43aefec05a3c31abc4351041f0497cef4c3c7a34fb1e57d0e3f3304ad80"
+    },
+    "vulnerability_package_map.parquet": {
+      "bytes": 8704182,
+      "sha256": "b774762cc7cc360da520676084eca5b0ba4c6c6c1cd5cce5f109432779d4ce52"
+    }
+  },
+  "sources": [
+    {
+      "bytes": 33316534,
+      "content_type": "application/zip",
+      "ecosystem": "PYPI",
+      "etag": "\"55b2c6c720dddee69ac58d24f516c23c\"",
+      "last_modified": "Sun, 16 Aug 2026 19:48:57 GMT",
+      "name": "OSV PyPI ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:43:50.900344+00:00",
+      "sha256": "5ee8c8c4577390b0e2581d04572fd14578d3efea16aab3dcb25d709ab709740d",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/PyPI/all.zip"
+    },
+    {
+      "bytes": 219478428,
+      "content_type": "application/zip",
+      "ecosystem": "NPM",
+      "etag": "\"7ac08074e6d154dae380d0356043ea84\"",
+      "last_modified": "Mon, 17 Aug 2026 05:34:08 GMT",
+      "name": "OSV npm ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:43:55.502373+00:00",
+      "sha256": "b5a229640248f711a68d31452e05fee3c876346fb5cf57e179a55c85a9f75846",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/npm/all.zip"
+    },
+    {
+      "bytes": 10021696,
+      "content_type": "application/zip",
+      "ecosystem": "MAVEN",
+      "etag": "\"a380d2044da84d353c0efcef726514d4\"",
+      "last_modified": "Sat, 15 Aug 2026 21:48:56 GMT",
+      "name": "OSV Maven ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:44:01.855594+00:00",
+      "sha256": "751ded3e26f46fad338db16f2cd9d87d2441a83f4bf70a25267ea9a8132f1b84",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/Maven/all.zip"
+    },
+    {
+      "bytes": 3374965,
+      "content_type": "application/zip",
+      "ecosystem": "CARGO",
+      "etag": "\"3d79119f75c0c78c9b45e867dfba91f4\"",
+      "last_modified": "Sat, 15 Aug 2026 05:33:51 GMT",
+      "name": "OSV crates.io ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:44:02.151860+00:00",
+      "sha256": "6fa4cd02ac6f52f3851b9a3d718909d573ebb9c705bfe3dd1d512e6a20545d18",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/crates.io/all.zip"
+    },
+    {
+      "bytes": 11095339,
+      "content_type": "application/zip",
+      "ecosystem": "GO",
+      "etag": "\"ed0802ad1bcca6e2198b22156e7ddec6\"",
+      "last_modified": "Mon, 17 Aug 2026 04:03:52 GMT",
+      "name": "OSV Go ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:44:02.816200+00:00",
+      "sha256": "53456d423ace9665c66610d1e50ef979471c14cb04c98bf25a0171fafcd0e7e1",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/Go/all.zip"
+    },
+    {
+      "bytes": 2507274,
+      "content_type": "application/zip",
+      "ecosystem": "NUGET",
+      "etag": "\"a9cd9101541afeaffcb6e3df4d93df2e\"",
+      "last_modified": "Mon, 17 Aug 2026 04:03:51 GMT",
+      "name": "OSV NuGet ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:44:03.668416+00:00",
+      "sha256": "3ad5cb1ea533fcc3429ed01cbf8e293aca8fe050529eeb815c9a9e95e8543403",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/NuGet/all.zip"
+    },
+    {
+      "bytes": 4355162,
+      "content_type": "application/zip",
+      "ecosystem": "RUBYGEMS",
+      "etag": "\"26dca83e38e5a4dffec2cdfffadcc818\"",
+      "last_modified": "Sat, 15 Aug 2026 02:18:52 GMT",
+      "name": "OSV RubyGems ecosystem export",
+      "retrieved_at_utc": "2026-08-17T05:44:03.903245+00:00",
+      "sha256": "1767e4488bde574878ff108d2b903334ee905b227f4658b8b49c00a48d74730f",
+      "url": "https://storage.googleapis.com/osv-vulnerabilities/RubyGems/all.zip"
+    },
+    {
+      "name": "deps.dev API v3 enrichment",
+      "records_requested": 280,
+      "records_succeeded": 277,
+      "retrieved_at_utc": "2026-08-17T05:44:16.220231+00:00",
+      "url": "https://api.deps.dev/v3"
+    }
+  ]
+}

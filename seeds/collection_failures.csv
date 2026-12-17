@@ -1,0 +1,4 @@
+ecosystem,package_name,stage,error
+MAVEN,org.xwiki.platform:xwiki-platform-oldcore,deps.dev enrichment,HTTPError: 404 Client Error: Not Found for url: https://api.deps.dev/v3/systems/maven/packages/org.xwiki.platform%3Axwiki-platform-oldcore
+MAVEN,org.xwiki.platform:xwiki-platform-web-templates,deps.dev enrichment,HTTPError: 404 Client Error: Not Found for url: https://api.deps.dev/v3/systems/maven/packages/org.xwiki.platform%3Axwiki-platform-web-templates
+NUGET,Magick.NET-Q16-OpenMP-x86,deps.dev enrichment,HTTPError: 404 Client Error: Not Found for url: https://api.deps.dev/v3/systems/nuget/packages/Magick.NET-Q16-OpenMP-x86

@@ -1,0 +1,289 @@
+version: 2
+
+models:
+  - name: rpt_ecosystem_scorecard
+    description: >-
+      One row per ecosystem summarizing the sampled root packages. Source risk scores
+      are prioritization heuristics and the averages are not additive.
+    config:
+      meta:
+        label: Ecosystem scorecard
+        metrics:
+          sampled_root_packages: {type: sum, sql: "${TABLE}.sampled_root_package_count", label: Sampled root packages}
+          weighted_average_source_risk_score:
+            type: number
+            label: Weighted average source risk score
+            description: Weighted by sampled root package count across ecosystems.
+            sql: "SUM(${TABLE}.average_source_risk_score * ${TABLE}.sampled_root_package_count) / NULLIF(SUM(${TABLE}.sampled_root_package_count), 0)"
+          mapped_high_or_critical_advisory_count: {type: sum, sql: "${TABLE}.mapped_active_high_or_critical_advisory_count", label: Mapped high or critical advisories}
+          deprecated_root_packages: {type: sum, sql: "${TABLE}.deprecated_root_package_count", label: Deprecated root packages}
+    columns:
+      - name: ecosystem
+        description: Package ecosystem represented in the source snapshot.
+      - name: sampled_root_package_count
+        description: Number of root packages included in this dataset sample.
+      - name: average_source_risk_score
+        description: Average of dataset-provided heuristic risk scores.
+      - name: source_high_or_critical_advisory_count
+        description: Sum of high or critical advisory counts supplied in the package snapshot.
+      - name: mapped_active_high_or_critical_advisory_count
+        description: High and critical active advisory count recalculated from OSV package mappings.
+      - name: source_vs_mapped_high_or_critical_count_difference
+        description: Difference between the source snapshot count and OSV mapping count; definitions may differ.
+      - name: packages_with_dependency_graph_count
+        description: Sampled packages for which a dependency graph was available.
+
+  - name: rpt_package_priority_register
+    description: >-
+      One row per sampled root package version, with source scores and independently
+      derived dependency exposure measures for package review.
+    config:
+      meta:
+        label: Package priority register
+        primary_key: root_version_id
+        metrics:
+          sampled_root_package_versions: {type: count, sql: "COUNT(*)", label: Sampled root package versions}
+          average_source_risk_score: {type: average, sql: "${TABLE}.source_risk_score", label: Average source risk score}
+          maximum_source_risk_score: {type: max, sql: "${TABLE}.source_risk_score", label: Maximum source risk score}
+          deprecated_root_packages:
+            type: number
+            label: Deprecated root packages
+            sql: "COUNT(CASE WHEN ${TABLE}.is_deprecated THEN 1 END)"
+          vulnerable_dependency_versions: {type: sum, sql: "${TABLE}.vulnerable_dependency_version_count", label: Vulnerable dependency versions across roots}
+    columns:
+      - name: root_version_id
+        description: Natural key identifying the root package and version.
+      - name: source_risk_score
+        description: Dataset-provided prioritization heuristic, not compromise probability.
+      - name: computed_priority_rank_within_ecosystem
+        description: Rank computed from the source risk score within each ecosystem.
+      - name: vulnerable_dependency_version_count
+        description: Distinct vulnerable dependency versions found in this sampled graph.
+
+  - name: rpt_advisory_backlog_by_ecosystem
+    description: >-
+      One row per ecosystem, severity, active status, and known-fix status. Package
+      advisory records and distinct advisory IDs are reported separately.
+    config:
+      meta:
+        label: Advisory backlog by ecosystem
+        metrics:
+          package_advisory_records: {type: sum, sql: "${TABLE}.package_advisory_record_count", label: Package advisory records}
+          affected_version_records: {type: sum, sql: "${TABLE}.affected_version_record_count", label: Affected version records}
+    columns:
+      - name: ecosystem
+        description: Package ecosystem.
+      - name: severity_label
+        description: OSV severity category.
+      - name: is_active
+        description: Whether the advisory is currently active.
+      - name: has_known_fix
+        description: Whether fixed-version information is available.
+      - name: package_advisory_record_count
+        description: Number of package-to-advisory records in this group.
+      - name: distinct_advisory_count
+        description: Distinct OSV identifiers in this group. Do not sum across groups.
+      - name: affected_package_count
+        description: Distinct packages represented in this group. Do not sum across groups.
+
+  - name: rpt_vulnerable_dependency_footprint
+    description: >-
+      Vulnerable dependency versions found in the sampled root package graphs. Root
+      counts refer only to this dataset sample, not to an organization's applications.
+    config:
+      meta:
+        label: Vulnerable dependency footprint
+        metrics:
+          root_dependency_exposures: {type: sum, sql: "${TABLE}.sampled_root_package_count", label: Root dependency exposures}
+          active_advisory_exposures: {type: sum, sql: "${TABLE}.distinct_active_advisory_count", label: Active advisory exposures}
+          high_or_critical_root_dependency_exposures: {type: sum, sql: "${TABLE}.roots_with_high_or_critical_advisories", label: High or critical root dependency exposures}
+    columns:
+      - name: ecosystem
+        description: Package ecosystem.
+      - name: package_match_key
+        description: Normalized package identity used for cross-source matching.
+      - name: package_name
+        description: Dependency package name.
+      - name: version
+        description: Vulnerable dependency version.
+      - name: root_relative_dependency_relation
+        description: Dependency's relation to the sampled root package.
+      - name: sampled_root_package_count
+        description: Distinct sampled root package versions that include this dependency.
+      - name: distinct_active_advisory_count
+        description: Distinct active OSV advisories associated with the dependency package.
+
+  - name: rpt_root_dependency_exposure
+    description: One row per sampled root package version with dependency exposure measures.
+    config:
+      meta:
+        label: Root dependency exposure
+        primary_key: root_version_id
+        metrics:
+          sampled_root_packages: {type: count, sql: "COUNT(*)", label: Sampled root packages}
+          average_source_risk_score: {type: average, sql: "${TABLE}.source_risk_score", label: Average source risk score}
+          vulnerable_dependency_versions: {type: sum, sql: "${TABLE}.vulnerable_dependency_version_count", label: Vulnerable dependency versions across roots}
+          high_or_critical_dependency_versions: {type: sum, sql: "${TABLE}.high_or_critical_dependency_version_count", label: High or critical dependency versions across roots}
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string, label: Root package version ID}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: default_version
+        config: {meta: {dimension: {type: string, label: Default version}}}
+      - name: source_risk_score
+        config: {meta: {dimension: {type: number, label: Source risk score}}}
+      - name: vulnerable_dependency_version_count
+        config: {meta: {dimension: {type: number, label: Vulnerable dependency versions}}}
+      - name: high_or_critical_dependency_version_count
+        config: {meta: {dimension: {type: number, label: High or critical dependency versions}}}
+      - name: dependency_advisory_association_count
+        config: {meta: {dimension: {type: number, label: Dependency advisory associations}}}
+      - name: unfixed_high_or_critical_dependency_advisory_count
+        config: {meta: {dimension: {type: number, label: Unfixed high or critical dependency advisories}}}
+      - name: dependency_graph_available
+        config: {meta: {dimension: {type: boolean, label: Dependency graph available}}}
+
+  - name: rpt_dependency_role_profile
+    description: One row per root package version and root-relative dependency relation.
+    config:
+      meta:
+        label: Dependency role profile
+        metrics:
+          dependency_nodes: {type: sum, sql: "${TABLE}.dependency_node_count", label: Dependency nodes}
+          bundled_dependency_nodes: {type: sum, sql: "${TABLE}.bundled_node_count", label: Bundled dependency nodes}
+          dependency_node_errors: {type: sum, sql: "${TABLE}.node_error_count", label: Dependency node errors}
+    columns:
+      - name: root_version_id
+        config: {meta: {dimension: {type: string, label: Root package version ID}}}
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: relation
+        config: {meta: {dimension: {type: string, label: Root-relative relation}}}
+      - name: dependency_node_count
+        config: {meta: {dimension: {type: number, label: Dependency nodes}}}
+      - name: bundled_node_count
+        config: {meta: {dimension: {type: number, label: Bundled nodes}}}
+      - name: node_error_count
+        config: {meta: {dimension: {type: number, label: Node errors}}}
+
+  - name: rpt_license_portfolio
+    description: One row per license string, with counts and source-score summaries for sampled root packages.
+    config:
+      meta:
+        label: License portfolio
+        metrics:
+          package_license_assignments: {type: sum, sql: "${TABLE}.sampled_package_count", label: Package-license assignments}
+          deprecated_package_license_assignments: {type: sum, sql: "${TABLE}.deprecated_package_count", label: Deprecated package-license assignments}
+    columns:
+      - name: license_name
+        config: {meta: {dimension: {type: string, label: License}}}
+      - name: sampled_package_count
+        config: {meta: {dimension: {type: number, label: Sampled packages}}}
+      - name: average_source_risk_score
+        config: {meta: {dimension: {type: number, label: Average source risk score}}}
+      - name: deprecated_package_count
+        config: {meta: {dimension: {type: number, label: Deprecated packages}}}
+
+  - name: rpt_deprecated_package_register
+    description: One row per sampled root package version marked deprecated by the source.
+    config:
+      meta:
+        label: Deprecated package register
+        primary_key: [ecosystem, package_name, default_version]
+        metrics:
+          deprecated_root_packages: {type: count, sql: "COUNT(*)", label: Deprecated root packages}
+          average_source_risk_score: {type: average, sql: "${TABLE}.source_risk_score", label: Average source risk score}
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: package_name
+        config: {meta: {dimension: {type: string, label: Package name}}}
+      - name: default_version
+        config: {meta: {dimension: {type: string, label: Default version}}}
+      - name: version_count
+        config: {meta: {dimension: {type: number, label: Observed versions}}}
+      - name: source_risk_score
+        config: {meta: {dimension: {type: number, label: Source risk score}}}
+      - name: source_advisory_count
+        config: {meta: {dimension: {type: number, label: Source advisory count}}}
+      - name: source_high_or_critical_advisory_count
+        config: {meta: {dimension: {type: number, label: High or critical source advisories}}}
+      - name: source_repository
+        config: {meta: {dimension: {type: string, label: Source repository}}}
+
+  - name: rpt_collection_coverage
+    description: One row per ecosystem describing dependency graph availability and collection failures.
+    config:
+      meta:
+        label: Collection coverage
+        metrics:
+          sampled_root_packages: {type: sum, sql: "${TABLE}.sampled_root_package_count", label: Sampled root packages}
+          graph_available_root_packages: {type: sum, sql: "${TABLE}.graph_available_package_count", label: Packages with dependency graphs}
+          graph_unavailable_root_packages: {type: sum, sql: "${TABLE}.graph_unavailable_package_count", label: Packages without dependency graphs}
+          collection_failures: {type: sum, sql: "${TABLE}.enrichment_failure_count", label: Collection and enrichment failures}
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: sampled_root_package_count
+        config: {meta: {dimension: {type: number, label: Sampled root packages}}}
+      - name: graph_available_package_count
+        config: {meta: {dimension: {type: number, label: Packages with dependency graphs}}}
+      - name: graph_unavailable_package_count
+        config: {meta: {dimension: {type: number, label: Packages without dependency graphs}}}
+      - name: reported_graph_error_count
+        config: {meta: {dimension: {type: number, label: Reported graph errors}}}
+      - name: enrichment_failure_count
+        config: {meta: {dimension: {type: number, label: Enrichment failures}}}
+
+  - name: rpt_ecosystem_reconciliation
+    description: >-
+      Compares supplied ecosystem aggregates with values recalculated from the detailed
+      seed files. Zero differences indicate agreement for the compared counts.
+    config:
+      meta:
+        label: Ecosystem reconciliation
+    columns:
+      - name: ecosystem
+        config: {meta: {dimension: {type: string, label: Ecosystem}}}
+      - name: source_seed_package_count
+        config: {meta: {dimension: {type: number, label: Source seed package count}}}
+      - name: calculated_seed_package_count
+        config: {meta: {dimension: {type: number, label: Calculated seed package count}}}
+      - name: seed_package_count_difference
+        config: {meta: {dimension: {type: number, label: Seed package count difference}}}
+      - name: source_mean_risk_score
+        config: {meta: {dimension: {type: number, label: Source mean risk score}}}
+      - name: calculated_mean_risk_score
+        config: {meta: {dimension: {type: number, label: Calculated mean risk score}}}
+      - name: mean_risk_score_difference
+        config: {meta: {dimension: {type: number, label: Mean risk score difference}}}
+      - name: source_vulnerability_package_rows
+        config: {meta: {dimension: {type: number, label: Source vulnerability package rows}}}
+      - name: calculated_vulnerability_package_rows
+        config: {meta: {dimension: {type: number, label: Calculated vulnerability package rows}}}
+      - name: vulnerability_row_count_difference
+        config: {meta: {dimension: {type: number, label: Vulnerability row count difference}}}
+      - name: source_dependency_nodes
+        config: {meta: {dimension: {type: number, label: Source dependency nodes}}}
+      - name: calculated_dependency_nodes
+        config: {meta: {dimension: {type: number, label: Calculated dependency nodes}}}
+      - name: dependency_node_count_difference
+        config: {meta: {dimension: {type: number, label: Dependency node count difference}}}
+
+  - name: rpt_seed_catalog
+    description: One row per CSV seed, showing how much schema metadata the supplied dictionary provides.
+    config:
+      meta:
+        label: Seed catalog
+        metrics:
+          documented_seed_columns: {type: sum, sql: "${TABLE}.documented_column_count", label: Documented seed columns}
+          seed_files_with_dictionary_entries:
+            type: number
+            label: Seed files with dictionary entries
+            sql: "COUNT(CASE WHEN ${TABLE}.has_dictionary_entries THEN 1 END)"
+    columns:
+      - name: has_dictionary_entries
+        description: True when the source dictionary contains column metadata for this CSV.
