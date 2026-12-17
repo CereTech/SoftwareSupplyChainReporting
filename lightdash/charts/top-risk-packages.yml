@@ -1,0 +1,55 @@
+chartConfig:
+  config:
+    columns:
+      fct_package_risk_snapshot_default_version:
+        name: Version
+      fct_package_risk_snapshot_ecosystem:
+        name: Ecosystem
+      fct_package_risk_snapshot_is_deprecated:
+        name: Deprecated
+      fct_package_risk_snapshot_package_name:
+        name: Package
+      fct_package_risk_snapshot_source_risk_score:
+        name: Source risk score
+      fct_package_risk_snapshot_vulnerable_dependency_version_count:
+        name: Vulnerable dependency versions
+    hideRowNumbers: true
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+description: Sampled root packages ranked by the dataset-provided source risk score.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_package_risk_snapshot_ecosystem
+    - fct_package_risk_snapshot_package_name
+    - fct_package_risk_snapshot_default_version
+    - fct_package_risk_snapshot_source_risk_score
+    - fct_package_risk_snapshot_vulnerable_dependency_version_count
+    - fct_package_risk_snapshot_is_deprecated
+  exploreName: fct_package_risk_snapshot
+  filters: {}
+  limit: 25
+  metricOverrides: {}
+  metrics: []
+  sorts:
+    - descending: true
+      fieldId: fct_package_risk_snapshot_source_risk_score
+  tableCalculations: []
+  timezone: project_timezone
+name: Top risk packages
+slug: top-risk-packages
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - fct_package_risk_snapshot_ecosystem
+    - fct_package_risk_snapshot_package_name
+    - fct_package_risk_snapshot_default_version
+    - fct_package_risk_snapshot_source_risk_score
+    - fct_package_risk_snapshot_vulnerable_dependency_version_count
+    - fct_package_risk_snapshot_is_deprecated
+tableName: fct_package_risk_snapshot
+verification: null
+version: 1

@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    hideRowNumbers: true
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+description: >-
+  Vulnerable dependency versions found in the sampled root package graphs, with
+  advisory counts and root exposure.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_vulnerable_dependency_footprint_ecosystem
+    - rpt_vulnerable_dependency_footprint_package_name
+    - rpt_vulnerable_dependency_footprint_version
+  exploreName: rpt_vulnerable_dependency_footprint
+  filters: {}
+  limit: 100
+  metricOverrides: {}
+  metrics:
+    - rpt_vulnerable_dependency_footprint_root_dependency_exposures
+    - rpt_vulnerable_dependency_footprint_active_advisory_exposures
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Vulnerable dependency footprint
+slug: vulnerable-dependency-footprint
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_vulnerable_dependency_footprint_ecosystem
+    - rpt_vulnerable_dependency_footprint_package_name
+    - rpt_vulnerable_dependency_footprint_version
+    - rpt_vulnerable_dependency_footprint_root_dependency_exposures
+    - rpt_vulnerable_dependency_footprint_active_advisory_exposures
+tableName: rpt_vulnerable_dependency_footprint
+verification: null
+version: 1

@@ -1,0 +1,57 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+        - encode:
+            xRef:
+              field: rpt_collection_coverage_ecosystem
+            yRef:
+              field: rpt_collection_coverage_graph_available_root_packages
+          name: Graph available
+          type: bar
+        - encode:
+            xRef:
+              field: rpt_collection_coverage_ecosystem
+            yRef:
+              field: rpt_collection_coverage_graph_unavailable_root_packages
+          name: Graph unavailable
+          type: bar
+    layout:
+      showIncompletePeriod: true
+      xField: rpt_collection_coverage_ecosystem
+      yField:
+        - rpt_collection_coverage_graph_available_root_packages
+        - rpt_collection_coverage_graph_unavailable_root_packages
+  type: cartesian
+contentType: chart
+description: >-
+  Sampled root packages with and without a collected dependency graph, by
+  ecosystem.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_collection_coverage_ecosystem
+  exploreName: rpt_collection_coverage
+  filters: {}
+  limit: 20
+  metricOverrides: {}
+  metrics:
+    - rpt_collection_coverage_graph_available_root_packages
+    - rpt_collection_coverage_graph_unavailable_root_packages
+  sorts:
+    - descending: true
+      fieldId: rpt_collection_coverage_graph_available_root_packages
+  tableCalculations: []
+  timezone: project_timezone
+name: Dependency graph coverage by ecosystem
+slug: graph-coverage-by-ecosystem
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_collection_coverage_ecosystem
+    - rpt_collection_coverage_graph_available_root_packages
+    - rpt_collection_coverage_graph_unavailable_root_packages
+tableName: rpt_collection_coverage
+verification: null
+version: 1

@@ -1,0 +1,44 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+        - encode:
+            xRef:
+              field: rpt_license_portfolio_license_name
+            yRef:
+              field: rpt_license_portfolio_package_license_assignments
+          type: bar
+    layout:
+      showIncompletePeriod: true
+      xField: rpt_license_portfolio_license_name
+      yField:
+        - rpt_license_portfolio_package_license_assignments
+  type: cartesian
+contentType: chart
+description: Sampled root package counts grouped by parsed license string.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_license_portfolio_license_name
+  exploreName: rpt_license_portfolio
+  filters: {}
+  limit: 25
+  metricOverrides: {}
+  metrics:
+    - rpt_license_portfolio_package_license_assignments
+  sorts:
+    - descending: true
+      fieldId: rpt_license_portfolio_package_license_assignments
+  tableCalculations: []
+  timezone: project_timezone
+name: License portfolio
+slug: license-portfolio
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_license_portfolio_license_name
+    - rpt_license_portfolio_package_license_assignments
+tableName: rpt_license_portfolio
+verification: null
+version: 1

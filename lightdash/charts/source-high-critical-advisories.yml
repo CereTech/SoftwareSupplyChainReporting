@@ -1,0 +1,32 @@
+chartConfig:
+  config:
+    label: Mapped active high or critical advisories
+    selectedField: rpt_ecosystem_scorecard_mapped_high_or_critical_advisory_count
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+description: >-
+  Active high or critical advisory counts recalculated from OSV package mappings
+  for the sampled data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: rpt_ecosystem_scorecard
+  filters: {}
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - rpt_ecosystem_scorecard_mapped_high_or_critical_advisory_count
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Source high or critical advisories
+slug: source-high-critical-advisories
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_ecosystem_scorecard_mapped_high_or_critical_advisory_count
+tableName: rpt_ecosystem_scorecard
+verification: null
+version: 1

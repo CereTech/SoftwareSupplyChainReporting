@@ -1,0 +1,46 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+        - encode:
+            xRef:
+              field: rpt_advisory_backlog_by_ecosystem_severity_label
+            yRef:
+              field: rpt_advisory_backlog_by_ecosystem_package_advisory_records
+          type: bar
+    layout:
+      showIncompletePeriod: true
+      xField: rpt_advisory_backlog_by_ecosystem_severity_label
+      yField:
+        - rpt_advisory_backlog_by_ecosystem_package_advisory_records
+  type: cartesian
+contentType: chart
+description: >-
+  Package-to-advisory records grouped by severity. Record counts are not
+  distinct advisory counts.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_advisory_backlog_by_ecosystem_severity_label
+  exploreName: rpt_advisory_backlog_by_ecosystem
+  filters: {}
+  limit: 20
+  metricOverrides: {}
+  metrics:
+    - rpt_advisory_backlog_by_ecosystem_package_advisory_records
+  sorts:
+    - descending: true
+      fieldId: rpt_advisory_backlog_by_ecosystem_package_advisory_records
+  tableCalculations: []
+  timezone: project_timezone
+name: Advisory backlog by severity
+slug: advisory-backlog-by-severity
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_advisory_backlog_by_ecosystem_severity_label
+    - rpt_advisory_backlog_by_ecosystem_package_advisory_records
+tableName: rpt_advisory_backlog_by_ecosystem
+verification: null
+version: 1

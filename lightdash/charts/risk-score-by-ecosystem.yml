@@ -1,0 +1,46 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      series:
+        - encode:
+            xRef:
+              field: rpt_ecosystem_scorecard_ecosystem
+            yRef:
+              field: rpt_ecosystem_scorecard_weighted_average_source_risk_score
+          type: bar
+    layout:
+      showIncompletePeriod: true
+      xField: rpt_ecosystem_scorecard_ecosystem
+      yField:
+        - rpt_ecosystem_scorecard_weighted_average_source_risk_score
+  type: cartesian
+contentType: chart
+description: >-
+  Weighted average dataset risk score for the sampled root packages in each
+  ecosystem.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_ecosystem_scorecard_ecosystem
+  exploreName: rpt_ecosystem_scorecard
+  filters: {}
+  limit: 20
+  metricOverrides: {}
+  metrics:
+    - rpt_ecosystem_scorecard_weighted_average_source_risk_score
+  sorts:
+    - descending: true
+      fieldId: rpt_ecosystem_scorecard_weighted_average_source_risk_score
+  tableCalculations: []
+  timezone: project_timezone
+name: Average source risk score by ecosystem
+slug: risk-score-by-ecosystem
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_ecosystem_scorecard_ecosystem
+    - rpt_ecosystem_scorecard_weighted_average_source_risk_score
+tableName: rpt_ecosystem_scorecard
+verification: null
+version: 1

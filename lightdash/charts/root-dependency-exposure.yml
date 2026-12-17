@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    hideRowNumbers: true
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+description: >-
+  Root package dependency exposure, including vulnerable and high or critical
+  dependency versions.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_root_dependency_exposure_ecosystem
+    - rpt_root_dependency_exposure_package_name
+    - rpt_root_dependency_exposure_default_version
+  exploreName: rpt_root_dependency_exposure
+  filters: {}
+  limit: 100
+  metricOverrides: {}
+  metrics:
+    - rpt_root_dependency_exposure_vulnerable_dependency_versions
+  sorts:
+    - descending: true
+      fieldId: rpt_root_dependency_exposure_vulnerable_dependency_versions
+  tableCalculations: []
+  timezone: project_timezone
+name: Root dependency exposure
+slug: root-dependency-exposure
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_root_dependency_exposure_ecosystem
+    - rpt_root_dependency_exposure_package_name
+    - rpt_root_dependency_exposure_default_version
+    - rpt_root_dependency_exposure_vulnerable_dependency_versions
+tableName: rpt_root_dependency_exposure
+verification: null
+version: 1

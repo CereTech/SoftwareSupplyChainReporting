@@ -1,0 +1,101 @@
+contentType: dashboard
+description: >-
+  Overview of sampled package risk scores, advisory exposure, and dependency
+  graph coverage. Source risk scores are heuristics, not probabilities of
+  compromise.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Software supply chain risk overview
+ownerEmail: test@email.com
+slug: supply-chain-risk-overview
+spaceSlug: shared
+tabs: []
+tiles:
+  - h: 6
+    properties:
+      chartName: Sampled root packages
+      chartSlug: sampled-root-packages
+      hideTitle: true
+      title: Sampled root packages
+    tabSlug: null
+    tileSlug: sampled-root-packages
+    type: saved_chart
+    w: 9
+    x: 0
+    "y": 0
+  - h: 6
+    properties:
+      chartName: Average source risk score
+      chartSlug: average-source-risk-score
+      hideTitle: true
+      title: Average source risk score
+    tabSlug: null
+    tileSlug: average-source-risk-score
+    type: saved_chart
+    w: 9
+    x: 9
+    "y": 0
+  - h: 6
+    properties:
+      chartName: Source high or critical advisories
+      chartSlug: source-high-critical-advisories
+      hideTitle: true
+      title: Source high or critical advisories
+    tabSlug: null
+    tileSlug: source-high-critical-advisories
+    type: saved_chart
+    w: 9
+    x: 18
+    "y": 0
+  - h: 6
+    properties:
+      chartName: Vulnerable dependency versions
+      chartSlug: vulnerable-dependency-versions
+      hideTitle: true
+      title: Vulnerable dependency versions
+    tabSlug: null
+    tileSlug: vulnerable-dependency-versions
+    type: saved_chart
+    w: 9
+    x: 27
+    "y": 0
+  - h: 12
+    properties:
+      chartName: Average source risk score by ecosystem
+      chartSlug: risk-score-by-ecosystem
+      hideTitle: false
+      title: Average source risk score by ecosystem
+    tabSlug: null
+    tileSlug: risk-score-by-ecosystem
+    type: saved_chart
+    w: 18
+    x: 0
+    "y": 6
+  - h: 12
+    properties:
+      chartName: Top risk packages
+      chartSlug: top-risk-packages
+      hideTitle: false
+      title: Top risk packages
+    tabSlug: null
+    tileSlug: top-risk-packages
+    type: saved_chart
+    w: 18
+    x: 18
+    "y": 6
+  - h: 12
+    properties:
+      chartName: Root dependency exposure
+      chartSlug: root-dependency-exposure
+      hideTitle: false
+      title: Root dependency exposure
+    tabSlug: null
+    tileSlug: root-dependency-exposure
+    type: saved_chart
+    w: 36
+    x: 0
+    "y": 18
+verification: null
+version: 1

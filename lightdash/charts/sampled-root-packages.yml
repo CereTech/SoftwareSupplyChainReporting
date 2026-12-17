@@ -1,0 +1,32 @@
+chartConfig:
+  config:
+    label: Sampled root packages
+    selectedField: rpt_ecosystem_scorecard_sampled_root_packages
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+description: >-
+  Number of sampled root package versions represented in the ecosystem
+  summaries.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: rpt_ecosystem_scorecard
+  filters: {}
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - rpt_ecosystem_scorecard_sampled_root_packages
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Sampled root packages
+slug: sampled-root-packages
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_ecosystem_scorecard_sampled_root_packages
+tableName: rpt_ecosystem_scorecard
+verification: null
+version: 1

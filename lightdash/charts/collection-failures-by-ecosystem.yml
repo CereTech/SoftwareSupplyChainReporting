@@ -1,0 +1,36 @@
+chartConfig:
+  config:
+    hideRowNumbers: true
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+description: >-
+  Collection and enrichment failures retained in the source dataset, by
+  ecosystem.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - rpt_collection_coverage_ecosystem
+  exploreName: rpt_collection_coverage
+  filters: {}
+  limit: 20
+  metricOverrides: {}
+  metrics:
+    - rpt_collection_coverage_collection_failures
+  sorts:
+    - descending: true
+      fieldId: rpt_collection_coverage_collection_failures
+  tableCalculations: []
+  timezone: project_timezone
+name: Collection failures by ecosystem
+slug: collection-failures-by-ecosystem
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - rpt_collection_coverage_ecosystem
+    - rpt_collection_coverage_collection_failures
+tableName: rpt_collection_coverage
+verification: null
+version: 1

@@ -1,0 +1,32 @@
+chartConfig:
+  config:
+    label: Average source risk score
+    selectedField: fct_package_risk_snapshot_average_source_risk_score
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+description: >-
+  Average dataset-provided prioritization score. It is not a probability of
+  compromise.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_package_risk_snapshot
+  filters: {}
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - fct_package_risk_snapshot_average_source_risk_score
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Average source risk score
+slug: average-source-risk-score
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - fct_package_risk_snapshot_average_source_risk_score
+tableName: fct_package_risk_snapshot
+verification: null
+version: 1

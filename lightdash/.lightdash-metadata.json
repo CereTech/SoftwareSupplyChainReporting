@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "charts": {
+    "license-portfolio": "2026-12-17T23:19:22.979Z",
+    "advisory-backlog-by-severity": "2026-12-17T23:19:22.979Z",
+    "vulnerable-dependency-footprint": "2026-12-17T23:19:22.979Z",
+    "collection-failures-by-ecosystem": "2026-12-17T23:19:22.979Z",
+    "risk-score-by-ecosystem": "2026-12-17T23:19:22.979Z",
+    "top-risk-packages": "2026-12-17T23:19:22.979Z",
+    "graph-coverage-by-ecosystem": "2026-12-17T23:19:22.979Z",
+    "sampled-root-packages": "2026-12-17T23:19:22.979Z",
+    "source-high-critical-advisories": "2026-12-17T23:19:22.979Z",
+    "root-dependency-exposure": "2026-12-17T23:19:22.979Z",
+    "vulnerable-dependency-versions": "2026-12-17T23:19:22.979Z",
+    "average-source-risk-score": "2026-12-17T23:19:22.979Z"
+  },
+  "dashboards": {
+    "vulnerability-and-coverage": "2026-12-17T23:19:23.344Z",
+    "supply-chain-risk-overview": "2026-12-17T23:19:23.344Z"
+  }
+}

@@ -1,0 +1,32 @@
+chartConfig:
+  config:
+    label: Vulnerable dependency versions
+    selectedField: fct_package_risk_snapshot_total_vulnerable_dependency_versions
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+description: >-
+  Sum of vulnerable dependency versions identified across sampled root package
+  graphs.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_package_risk_snapshot
+  filters: {}
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - fct_package_risk_snapshot_total_vulnerable_dependency_versions
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Vulnerable dependency versions
+slug: vulnerable-dependency-versions
+spaceSlug: shared
+tableConfig:
+  columnOrder:
+    - fct_package_risk_snapshot_total_vulnerable_dependency_versions
+tableName: fct_package_risk_snapshot
+verification: null
+version: 1
