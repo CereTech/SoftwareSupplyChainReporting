@@ -1,59 +1,39 @@
 # Software Supply Chain Reporting Demo
 
-A dbt reporting project built from the CSVs in the supplied software supply-chain risk dataset. Docker Compose runs PostgreSQL as the warehouse, dbt to build the models, and Lightdash for exploration. A DuckDB profile remains available for switching back later.
+This is a reporting system for exploring open-source software supply-chain risk in the [Open-Source Supply Chain Risk Graph dataset on Kaggle](https://www.kaggle.com/datasets/darkmatternet/open-source-supply-chain-risk-graph), published by [DarkMatterNet](https://www.kaggle.com/darkmatternet). The dataset includes upstream OSV vulnerability data and deps.dev package and dependency information. See [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json) for provenance and source-specific licensing notes. It uses dbt to shape package, dependency, and vulnerability data into reporting models, then uses Lightdash to explore measures such as package risk, advisory exposure, and dependency graph coverage.
 
-## Example data and attribution
+The repository contains the dbt project and the Lightdash dimensions, metrics, charts, and dashboards as code. The screenshots below show the resulting reports.
 
-This project models a point-in-time snapshot of open-source software supply-chain risk. The source data covers packages and versions, dependency graph nodes and edges, vulnerability and advisory mappings, ecosystem summaries, and collection failures. The dbt project shapes these CSVs into reporting models for package risk, advisory exposure, dependency coverage, and licenses, which are explored in Lightdash.
-
-The data is based on [Open-Source Supply Chain Risk Graph by DarkMatterNet on Kaggle](https://www.kaggle.com/datasets/darkmatternet/open-source-supply-chain-risk-graph). The underlying data includes OSV vulnerability records and deps.dev package and dependency information. This repository uses a reduced sample for faster local builds. Please credit DarkMatterNet as the Kaggle dataset author and retain upstream attributions. For provenance and source-specific licensing notes, see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json).
-
-## Requirements
-
-- [Docker Compose](https://docs.docker.com/compose/)
-
-## Run
-
-```bash
-docker compose up -d --build
-```
-
-This starts PostgreSQL, loads the CSV seeds, builds all dbt models, starts RustFS for Lightdash object storage, and then starts Lightdash at <http://localhost:8080>. The warehouse and Lightdash application metadata use separate databases in the same PostgreSQL service. Data is persisted in Docker volumes. To rebuild after changing models, run `docker compose run --rm dbt`; use `docker compose down -v` to remove the local databases and object storage and start from scratch.
-
-On first open, create the Lightdash owner account at <http://localhost:8080>. The dbt project is mounted in the Lightdash container at `/usr/app/dbt`, and the container has the PostgreSQL profile available. After signing in, deploy the local dbt project from a terminal with:
-
-```bash
-docker compose exec lightdash lightdash login http://localhost:8080 --email <your-lightdash-email>
-docker compose exec lightdash lightdash deploy --create software-supply-chain --project-dir /usr/app/dbt --profiles-dir /usr/app/dbt --target postgres --target-path /tmp/lightdash-dbt-target --use-dbt-list=false --assume-yes
-```
-
-The login command prompts for your password. This creates a Lightdash project from the mounted dbt project and uses the warehouse profile configured for the Compose network.
-
-Copy `.env.example` to `.env` to override local development credentials and ports. These defaults are for local development only. RustFS's S3 API is available at port 9000 and its console at port 9001 by default.
-
-To run dbt directly on the host instead, install Python 3.12+ and uv, run `uv sync`, then `uv run dbt build --target postgres --profiles-dir .`. To switch back to DuckDB, use `uv run dbt build --target duckdb --profiles-dir .`.
-
-## Model layers
-
-- `seeds/`: raw CSV inputs.
-- `models/staging/`: typed source-facing views.
-- `models/intermediate/`: reusable package, advisory, license, and dependency transformations.
-- `models/marts/core/`: dimensional facts and dimensions.
-- `models/marts/reports/`: descriptive report tables with Lightdash dimensions and metrics.
-
-There are 39 dbt models covering package prioritization, advisory backlog, dependency exposure, license distribution, deprecated packages, collection coverage, and source reconciliation. Several models use CTEs and nested subqueries to carry column lineage through SQL scopes.
-
-
-## Lightdash dashboards
+## Dashboards
 
 ### Software supply chain risk overview
 
-![Software supply chain risk overview](screenshots/supply-chain-risk-overview.png)
+![Software supply chain risk overview dashboard](screenshots/supply-chain-risk-overview.png)
 
 ### Vulnerability and data coverage
 
-![Vulnerability and data coverage](screenshots/vulnerability-and-coverage.png)
+![Vulnerability and data coverage dashboard](screenshots/vulnerability-and-coverage.png)
 
-The large seed files are trimmed for faster local iteration. Package snapshots retain a deterministic sample of root packages, their dependency nodes and edges are kept together, and vulnerability mappings are limited to packages in that sample. The original source archive remains in `supply_chain_data.zip`.
+## What the reports cover
 
-The dataset includes CSV and Parquet versions of some tables. The CSV files are loaded as dbt seeds; the Parquet files are not loaded. Reports describe the sampled root packages in this dataset, not an organization's installed applications or historical risk trends. `risk_score` is a prioritization heuristic from the dataset, not a probability of compromise. Consult `README_DATASET.md` and the source manifest for data provenance and licensing details.
+The dbt project includes dimensional models such as <code>fct_package_risk_snapshot</code>, <code>fct_dependency_edge</code>, <code>fct_package_advisory</code>, <code>dim_package</code>, and <code>dim_advisory</code>. Reporting models such as <code>rpt_ecosystem_scorecard</code>, <code>rpt_vulnerable_dependency_footprint</code>, and <code>rpt_collection_coverage</code> provide query-ready views of risk by ecosystem, vulnerable dependencies, and source data coverage.
+
+Lightdash is built on those dbt models. Dimensions and metrics are declared in the dbt YAML files; the charts and dashboards that use them are also versioned in this repository. For example, metrics for sampled package counts, average source risk, mapped high or critical advisories, and dependency graph coverage appear in the dashboards above.
+
+This is a point-in-time, reduced sample of the Kaggle dataset for faster local builds. The reports describe the sampled packages, not an organization's installed applications or historical risk trends. The source <code>risk_score</code> is a prioritization heuristic, not a probability of compromise. The source data and upstream records have their own licensing and attribution terms; see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json). Please credit DarkMatterNet when reusing the dataset.
+
+## Use this project with SemanticLinks
+
+The reporting stack is code-based from dbt SQL and semantic metadata through Lightdash charts and dashboards. That makes this repository a useful end-to-end example for checking dbt model and column lineage together with Lightdash views, explores, charts, and dashboard relationships.
+
+You do not need to start Lightdash to build the dbt baseline graph. Generate the dbt manifest and catalog locally with DuckDB:
+
+~~~bash
+uv sync --frozen
+uv run dbt build --target duckdb --profiles-dir .
+uv run dbt docs generate --target duckdb --profiles-dir .
+~~~
+
+This writes <code>target/manifest.json</code> and <code>target/catalog.json</code>. Point SemanticLinks at those artifacts and set the SQL dialect to <code>duckdb</code>. Add the repository's <code>lightdash/</code> directory when you want to parse the checked-in Lightdash definitions; the Lightdash server is not required for that.
+
+To reconstruct the local PostgreSQL and Lightdash setup, follow [SETUP.md](SETUP.md).
