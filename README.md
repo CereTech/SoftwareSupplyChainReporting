@@ -2,6 +2,12 @@
 
 A dbt reporting project built from the CSVs in the supplied software supply-chain risk dataset. Docker Compose runs PostgreSQL as the warehouse, dbt to build the models, and Lightdash for exploration. A DuckDB profile remains available for switching back later.
 
+## Example data and attribution
+
+This project models a point-in-time snapshot of open-source software supply-chain risk. The source data covers packages and versions, dependency graph nodes and edges, vulnerability and advisory mappings, ecosystem summaries, and collection failures. The dbt project shapes these CSVs into reporting models for package risk, advisory exposure, dependency coverage, and licenses, which are explored in Lightdash.
+
+The data is based on [Open-Source Supply Chain Risk Graph by DarkMatterNet on Kaggle](https://www.kaggle.com/datasets/darkmatternet/open-source-supply-chain-risk-graph). The underlying data includes OSV vulnerability records and deps.dev package and dependency information. This repository uses a reduced sample for faster local builds. Please credit DarkMatterNet as the Kaggle dataset author and retain upstream attributions. For provenance and source-specific licensing notes, see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json).
+
 ## Requirements
 
 - [Docker Compose](https://docs.docker.com/compose/)
@@ -36,6 +42,17 @@ To run dbt directly on the host instead, install Python 3.12+ and uv, run `uv sy
 - `models/marts/reports/`: descriptive report tables with Lightdash dimensions and metrics.
 
 There are 39 dbt models covering package prioritization, advisory backlog, dependency exposure, license distribution, deprecated packages, collection coverage, and source reconciliation. Several models use CTEs and nested subqueries to carry column lineage through SQL scopes.
+
+
+## Lightdash dashboards
+
+### Software supply chain risk overview
+
+![Software supply chain risk overview](screenshots/supply-chain-risk-overview.png)
+
+### Vulnerability and data coverage
+
+![Vulnerability and data coverage](screenshots/vulnerability-and-coverage.png)
 
 The large seed files are trimmed for faster local iteration. Package snapshots retain a deterministic sample of root packages, their dependency nodes and edges are kept together, and vulnerability mappings are limited to packages in that sample. The original source archive remains in `supply_chain_data.zip`.
 
