@@ -5,6 +5,7 @@ This guide starts the PostgreSQL warehouse and Lightdash application used for th
 ## Requirements
 
 - Docker Compose
+- `curl` and `unzip` for downloading the Kaggle seed data
 - For running dbt directly on the host: Python 3.12+ and [uv](https://docs.astral.sh/uv/)
 
 ## Start with Docker Compose
@@ -17,10 +18,23 @@ sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env
 sed -i "s/^LIGHTDASH_SECRET=.*/LIGHTDASH_SECRET=$(openssl rand -hex 32)/" .env
 sed -i "s/^RUSTFS_ACCESS_KEY=.*/RUSTFS_ACCESS_KEY=$(openssl rand -hex 16)/" .env
 sed -i "s/^RUSTFS_SECRET_KEY=.*/RUSTFS_SECRET_KEY=$(openssl rand -hex 32)/" .env
-docker compose up -d --build
 ~~~
 
 Docker Compose requires these values and will stop with an error if any are missing. `.env` is ignored by Git; keep the generated values private.
+
+Install `curl` and `unzip`, then download the seed CSVs from Kaggle:
+
+~~~bash
+./scripts/download_dataset.sh
+~~~
+
+The script downloads the dataset archive with `curl`, extracts the seven CSV files dbt uses into `seeds/`, and removes its temporary files. Downloaded CSVs are ignored by Git. You do not need the Kaggle CLI.
+
+Then start the stack:
+
+~~~bash
+docker compose up -d --build
+~~~
 
 Compose starts PostgreSQL, runs the dbt seed and build step, starts RustFS for Lightdash object storage, then starts Lightdash at <http://localhost:8080>. The warehouse and Lightdash application metadata use separate databases in the same PostgreSQL service. Data is persisted in Docker volumes.
 

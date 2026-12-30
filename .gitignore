@@ -9,3 +9,4 @@ target/
 *.duckdb
 *.duckdb.wal
 *.zip
+/seeds/*.csv

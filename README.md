@@ -20,7 +20,7 @@ The dbt project includes dimensional models such as <code>fct_package_risk_snaps
 
 Lightdash is built on those dbt models. Dimensions and metrics are declared in the dbt YAML files; the charts and dashboards that use them are also versioned in this repository. For example, metrics for sampled package counts, average source risk, mapped high or critical advisories, and dependency graph coverage appear in the dashboards above.
 
-This is a point-in-time, reduced sample of the Kaggle dataset for faster local builds. The reports describe the sampled packages, not an organization's installed applications or historical risk trends. The source <code>risk_score</code> is a prioritization heuristic, not a probability of compromise. The source data and upstream records have their own licensing and attribution terms; see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json). Please credit DarkMatterNet when reusing the dataset.
+The reports use a point-in-time, risk-focused snapshot from the Kaggle dataset. Run [`scripts/download_dataset.sh`](scripts/download_dataset.sh) to download the seed CSVs locally before building; the data files are not tracked in this repository. The reports describe sampled packages, not an organization's installed applications or historical risk trends. The source <code>risk_score</code> is a prioritization heuristic, not a probability of compromise. The source data and upstream records have their own licensing and attribution terms; see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json). Please credit DarkMatterNet when reusing the dataset.
 
 The project code and documentation in this repository are licensed under the MIT License (see [LICENSE](LICENSE)). That license does not apply to the third-party dataset files in <code>seeds/</code> or to upstream records included in them. Those files retain their source-specific licensing and attribution terms; see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json).
 
@@ -31,6 +31,7 @@ The reporting stack is code-based from dbt SQL and semantic metadata through Lig
 You do not need to start Lightdash to build the dbt baseline graph. Generate the dbt manifest and catalog locally with DuckDB:
 
 ~~~bash
+./scripts/download_dataset.sh
 uv sync --frozen
 uv run dbt build --target duckdb --profiles-dir .
 uv run dbt docs generate --target duckdb --profiles-dir .

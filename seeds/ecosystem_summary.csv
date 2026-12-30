@@ -1,8 +1,0 @@
-ecosystem,seed_package_count,mean_risk_score,vulnerability_package_rows,dependency_nodes
-CARGO,4,41.501,143,91
-GO,4,67.3089,684,4
-MAVEN,4,58.82,483,104
-NPM,4,65.6342,1273,893
-NUGET,4,56.1987,468,4
-PYPI,4,65.6017,1602,85
-RUBYGEMS,4,40.2608,103,4
