@@ -9,12 +9,18 @@ This guide starts the PostgreSQL warehouse and Lightdash application used for th
 
 ## Start with Docker Compose
 
-Copy .env.example to .env if you want to override the local development settings, then start the stack:
+Create a local `.env` file and generate unique credentials for PostgreSQL, Lightdash, and RustFS:
 
 ~~~bash
 cp .env.example .env
+sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 24)/" .env
+sed -i "s/^LIGHTDASH_SECRET=.*/LIGHTDASH_SECRET=$(openssl rand -hex 32)/" .env
+sed -i "s/^RUSTFS_ACCESS_KEY=.*/RUSTFS_ACCESS_KEY=$(openssl rand -hex 16)/" .env
+sed -i "s/^RUSTFS_SECRET_KEY=.*/RUSTFS_SECRET_KEY=$(openssl rand -hex 32)/" .env
 docker compose up -d --build
 ~~~
+
+Docker Compose requires these values and will stop with an error if any are missing. `.env` is ignored by Git; keep the generated values private.
 
 Compose starts PostgreSQL, runs the dbt seed and build step, starts RustFS for Lightdash object storage, then starts Lightdash at <http://localhost:8080>. The warehouse and Lightdash application metadata use separate databases in the same PostgreSQL service. Data is persisted in Docker volumes.
 

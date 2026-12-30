@@ -22,6 +22,8 @@ Lightdash is built on those dbt models. Dimensions and metrics are declared in t
 
 This is a point-in-time, reduced sample of the Kaggle dataset for faster local builds. The reports describe the sampled packages, not an organization's installed applications or historical risk trends. The source <code>risk_score</code> is a prioritization heuristic, not a probability of compromise. The source data and upstream records have their own licensing and attribution terms; see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json). Please credit DarkMatterNet when reusing the dataset.
 
+The project code and documentation in this repository are licensed under the MIT License (see [LICENSE](LICENSE)). That license does not apply to the third-party dataset files in <code>seeds/</code> or to upstream records included in them. Those files retain their source-specific licensing and attribution terms; see [README_DATASET.md](README_DATASET.md) and [source_manifest.json](source_manifest.json).
+
 ## Use this project with SemanticLinks
 
 The reporting stack is code-based from dbt SQL and semantic metadata through Lightdash charts and dashboards. That makes this repository a useful end-to-end example for checking dbt model and column lineage together with Lightdash views, explores, charts, and dashboard relationships.
